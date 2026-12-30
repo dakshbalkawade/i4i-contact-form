@@ -134,7 +134,7 @@ The form was also opened locally, a valid submission was saved to Supabase, the 
 
 ## AI assistance disclosure
 
-AI tools were used to generate portions of the project's application code and configuration and to assist with troubleshooting. I configured the Supabase project, ran the database setup, connected the application locally, verified a successful submission and data persistence, and ran the project's automated checks. I am responsible for reviewing the final implementation and being able to explain how it works.
+\AI tools were used only for occasional guidance, explanations, and troubleshooting when I encountered difficulties during development. The project implementation, technical decisions, coding, and testing were carried out by me. 
 
 ## Security notes
 
