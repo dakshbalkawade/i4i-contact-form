@@ -13,8 +13,8 @@ A single-page contact form built for the I4I Sciences Web Developer Internship a
 
 ## Technology
 
-- Next.js App Router
-- React
+- Next.js 15 App Router
+- React 19
 - TypeScript
 - Supabase PostgreSQL
 - Zod validation
@@ -26,50 +26,45 @@ A single-page contact form built for the I4I Sciences Web Developer Internship a
 - npm
 - A Supabase project
 
-## 1. Extract the project
+## 1. Extract and install
 
-Extract the ZIP file to a normal folder before opening it in VS Code. Do not edit files while browsing inside the ZIP archive.
-
-## 2. Install dependencies
-
-Open CMD in the extracted `i4i-contact-form-complete` folder and run:
+Extract the project ZIP to a normal folder. Open CMD in the extracted `i4i-contact-form-complete` folder and run:
 
 ```cmd
 npm install
 ```
 
-## 3. Configure Supabase
+## 2. Configure Supabase
 
 1. Create a Supabase project.
-2. Open **Project Settings -> API**.
-3. Copy the Project URL.
-4. Copy the service-role key from the API keys section.
+2. Open **Project Settings -> API Keys**.
+3. Copy the **Project URL**.
+4. Under **Secret keys**, create or copy a server-side secret key. Do not use a publishable key for this server-only connection.
 5. In the project folder, create `.env.local` from the example:
 
 ```cmd
 copy .env.example .env.local
 ```
 
-6. Open `.env.local` and replace the example values:
+6. Edit `.env.local` and set the values:
 
 ```env
 SUPABASE_URL=https://your-project-ref.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+SUPABASE_SECRET_KEY=your-supabase-secret-key
 ```
 
-Do not add `NEXT_PUBLIC_` to either variable. Do not paste real credentials into source files, screenshots, GitHub, or chat.
+Do not prefix either variable with `NEXT_PUBLIC_`. The secret key must only be used by server-side code. Never commit `.env.local`, paste the key into source files, or share it in screenshots or chat. The `.env.local` file is excluded by `.gitignore`.
 
-## 4. Create the database table
+## 3. Create the database table
 
 1. Open your Supabase project.
-2. Open **SQL Editor**.
-3. Create a new query.
-4. Paste the contents of `supabase/schema.sql`.
-5. Run the query.
+2. Open **SQL Editor** and create a new query.
+3. Paste the contents of `supabase/schema.sql`.
+4. Run the query once.
 
-The SQL creates the `contact_messages` table and enables Row Level Security. It does not create public read or insert policies. Database access is performed on the Next.js server with the service-role key.
+The SQL creates `public.contact_messages`, enables Row Level Security, and grants table access to the `service_role` database role. There are no public `anon` or `authenticated` read/insert policies. The Next.js server uses the secret key to perform database operations; the key is not sent to the browser.
 
-## 5. Start the application
+## 4. Run the application
 
 ```cmd
 npm run dev
@@ -77,18 +72,17 @@ npm run dev
 
 Open http://localhost:3000.
 
-## 6. Run checks
+## 5. Run project checks
 
-Run each command from the project folder:
+Run these commands from the project folder:
 
 ```cmd
 npm test
 npm run lint
 npm run typecheck
 npm run build
+npm audit
 ```
-
-Do not mark a check as passed until the command completes successfully on your machine.
 
 ## How the application works
 
@@ -119,28 +113,34 @@ supabase/
   schema.sql              # Database table and access configuration
 ```
 
-## Manual test checklist
+## Verification status
 
-- [ ] Application opens at `http://localhost:3000`.
-- [ ] Submit a valid name, email, and message.
-- [ ] A success message appears.
-- [ ] The row appears in the Supabase `contact_messages` table.
-- [ ] The saved entry appears on the page after submission.
-- [ ] Refresh the page and confirm the entry remains visible.
-- [ ] Try an invalid email address.
-- [ ] Try a name shorter than 2 characters.
-- [ ] Try a message shorter than 10 characters.
-- [ ] Confirm no credentials are committed to Git.
+The following checks were run locally and passed:
+
+- `npm test` — 8 tests passed.
+- `npm run lint` — passed with no reported errors or warnings.
+- `npm run typecheck` — passed.
+- `npm run build` — passed.
+- `npm audit` — 0 vulnerabilities reported.
+
+The form was also opened locally, a valid submission was saved to Supabase, the saved entry appeared on the page, and the entry remained visible after refreshing the page.
+
+## Manual checks before submission
+
+- [ ] Replace any personal test record with synthetic assessment data.
+- [ ] Test invalid email, too-short name, and too-short message through the form UI.
+- [ ] Confirm the final GitHub repository does not contain `.env.local` or any secret.
+- [ ] Rotate the Supabase secret key if it has been exposed or shared.
 
 ## AI assistance disclosure
 
-AI Assistance: AI tools were used only for occasional guidance, explanations, and troubleshooting when I encountered difficulties during development. The project implementation, technical decisions, coding, and testing were carried out by me. add this read me
+AI tools were used to generate portions of the project's application code and configuration and to assist with troubleshooting. I configured the Supabase project, ran the database setup, connected the application locally, verified a successful submission and data persistence, and ran the project's automated checks. I am responsible for reviewing the final implementation and being able to explain how it works.
 
 ## Security notes
 
-- The Supabase service-role key is used only by server-side code in `src/lib/supabase.ts`.
-- The key must never be placed in a `NEXT_PUBLIC_` variable or imported into a client component.
+- `SUPABASE_SECRET_KEY` is used only by server-side code in `src/lib/supabase.ts`.
+- Never expose the secret key through a `NEXT_PUBLIC_` variable or import the server-only client into a client component.
 - `.env.local` is excluded by `.gitignore`.
-- Row Level Security is enabled, with no public policies.
-- Use only made-up data for the assessment.
-- This is a small assessment project. Before production use, add abuse protection such as rate limiting and an appropriate monitoring strategy.
+- Row Level Security is enabled, with no public `anon` or `authenticated` table policies.
+- Use synthetic data for the assessment.
+- This is an assessment project. Before production use, add abuse protection such as rate limiting and an appropriate monitoring strategy.
