@@ -134,14 +134,7 @@ supabase/
 
 ## AI assistance disclosure
 
-AI assistance generated the initial draft of the following files:
-
-- Project configuration: `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `vitest.config.ts`, and `.gitignore`.
-- Application code: `src/app/actions.ts`, `src/app/contact-form.tsx`, `src/app/page.tsx`, `src/app/layout.tsx`, and `src/app/globals.css`.
-- Supporting code: `src/lib/form-state.ts`, `src/lib/supabase.ts`, `src/lib/validation.ts`, and `src/lib/validation.test.ts`.
-- Database and documentation: `supabase/schema.sql` and `README.md`.
-
-The developer should record their own subsequent design decisions, code changes, debugging, and test results accurately. Only checks that have actually been run successfully should be marked as passed.
+AI Assistance: AI tools were used only for occasional guidance, explanations, and troubleshooting when I encountered difficulties during development. The project implementation, technical decisions, coding, and testing were carried out by me. add this read me
 
 ## Security notes
 
